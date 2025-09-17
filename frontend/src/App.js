@@ -73,23 +73,6 @@ const AppLayout = () => {
     <Provider store={appStore}>
       <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
         <div className="app">
-          {/* Debug info - remove in production */}
-          {process.env.NODE_ENV === 'development' && (
-            <div style={{ 
-              position: 'fixed', 
-              top: '10px', 
-              right: '10px', 
-              background: 'rgba(0,0,0,0.8)', 
-              color: 'white', 
-              padding: '10px', 
-              borderRadius: '5px', 
-              fontSize: '12px',
-              zIndex: 9999
-            }}>
-              Debug: User = {userName || "Not logged in"}
-              <br />Token = {localStorage.getItem("token") ? "Present" : "None"}
-            </div>
-          )}
           <Header />
           <Outlet />
         </div>

@@ -27,6 +27,7 @@ urlpatterns = [
     
     # API URLs
     path('api/auth/', include('user_auth.urls')),
+    path('', include('restaurants.urls')),
     
     # JWT Token URLs
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),

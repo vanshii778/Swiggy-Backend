@@ -1,4 +1,4 @@
-import { AUTH_API, TOKEN_KEY, REFRESH_TOKEN_KEY } from './constants';
+import { AUTH_API, TOKEN_KEY, REFRESH_TOKEN_KEY, RESTAURANT_API, BASE_API_URL } from './constants';
 
 // Utility function to handle token refresh
 const refreshAuthToken = async () => {
@@ -198,6 +198,74 @@ const apiService = {
 
     getUserActivity: async () => {
         return makeRequest(`${AUTH_API}/admin/activity/`);
+    },
+
+    // ========== RESTAURANT API METHODS ==========
+    
+    // Get all restaurants with optional filters
+    getRestaurants: (params = {}) => {
+        const queryString = new URLSearchParams(params).toString();
+        const url = queryString ? `${RESTAURANT_API}/?${queryString}` : `${RESTAURANT_API}/`;
+        return makeRequest(url);
+    },
+
+    // Get active restaurants only
+    getActiveRestaurants: (params = {}) => {
+        const queryString = new URLSearchParams(params).toString();
+        const url = queryString ? `${RESTAURANT_API}/active/?${queryString}` : `${RESTAURANT_API}/active/`;
+        return makeRequest(url);
+    },
+
+    // Get single restaurant by ID
+    getRestaurant: (id) => {
+        return makeRequest(`${RESTAURANT_API}/${id}/`);
+    },
+
+    // Search restaurants
+    searchRestaurants: (query, params = {}) => {
+        const searchParams = new URLSearchParams({ q: query, ...params }).toString();
+        return makeRequest(`${RESTAURANT_API}/search/?${searchParams}`);
+    },
+
+    // Create new restaurant (Admin only)
+    createRestaurant: (restaurantData) => {
+        return makeRequest(`${RESTAURANT_API}/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(restaurantData),
+        });
+    },
+
+    // Update restaurant (Admin only)
+    updateRestaurant: (id, restaurantData) => {
+        return makeRequest(`${RESTAURANT_API}/${id}/`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(restaurantData),
+        });
+    },
+
+    // Partially update restaurant (Admin only)
+    patchRestaurant: (id, restaurantData) => {
+        return makeRequest(`${RESTAURANT_API}/${id}/`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(restaurantData),
+        });
+    },
+
+    // Delete restaurant (Admin only)
+    deleteRestaurant: (id) => {
+        return makeRequest(`${RESTAURANT_API}/${id}/`, {
+            method: 'DELETE',
+        });
+    },
+
+    // Toggle restaurant active status (Admin only)
+    toggleRestaurantStatus: (id) => {
+        return makeRequest(`${RESTAURANT_API}/${id}/toggle_active/`, {
+            method: 'POST',
+        });
     },
 
     // Utility methods
