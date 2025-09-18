@@ -1,9 +1,9 @@
 import React, { useState, useContext } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
-import UserContext from "../utils/UserContext";
-import apiService from '../utils/apiService';
-import Button from './common/Button';
-import Input from './common/Input';
+import UserContext from "../../store/UserContext";
+import apiService from '../../services/apiService';
+import Button from '../common/Button';
+import Input from '../common/Input';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });

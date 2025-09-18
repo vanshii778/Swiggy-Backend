@@ -1,10 +1,10 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { LOGO_URL } from "../utils/constants";
-import useOnlineStatus from "../utils/useOnlineStatus";
-import UserContext from "../utils/UserContext";
-import apiService from "../utils/apiService";
+import { LOGO_URL } from "../../utils/constants";
+import useOnlineStatus from "../../hooks/useOnlineStatus";
+import UserContext from "../../store/UserContext";
+import apiService from "../../services/apiService";
 
 export const Header = () => {
   const onlineStatus = useOnlineStatus();

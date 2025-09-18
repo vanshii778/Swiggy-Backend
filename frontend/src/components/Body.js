@@ -1,11 +1,11 @@
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard from "./restaurants/RestaurantCard";
 import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
-import useOnlineStatus from "../utils/useOnlineStatus";
-import UserContext from "../utils/UserContext";
+import useOnlineStatus from "../hooks/useOnlineStatus";
+import UserContext from "../store/UserContext";
 import withRestaurantBadges from "./HOC/withRestaurantBadges";
-import RestaurantService from "../utils/restaurantService";
+import RestaurantService from "../services/restaurantService";
 
 const Body = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);

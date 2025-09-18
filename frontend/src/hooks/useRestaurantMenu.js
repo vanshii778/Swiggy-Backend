@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import RestaurantService from "./restaurantService";
+import RestaurantService from "../services/restaurantService";
 
 const useRestaurantMenu = (resId) => {
     const [resInfo, setResInfo] = useState(null);

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import apiService from './apiService';
+import apiService from '../services/apiService';
 
 const useRestaurants = (filters = {}) => {
     const [restaurants, setRestaurants] = useState([]);

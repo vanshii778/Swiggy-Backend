@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { CDN_URL } from "../utils/constants";
-import { addItem, incrementQuantity, decrementQuantity } from "../utils/cartSlice";
-import RestaurantMenu from "./RestaurantMenu";
+import { addItem, incrementQuantity, decrementQuantity } from "../store/cartSlice";
+import RestaurantMenu from "./restaurants/RestaurantMenu";
 
 const ItemList = ({ items, filterType }) => {
   const dispatch = useDispatch();

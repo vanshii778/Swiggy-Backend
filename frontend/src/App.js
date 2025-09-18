@@ -2,27 +2,27 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import { Provider } from "react-redux";
-import UserContext from "./utils/UserContext";
-import appStore from "./utils/appStore";
+import UserContext from "./store/UserContext";
+import appStore from "./store/appStore";
 
-import Header from "./components/Header";
+import Header from "./components/layouts/Header";
 import Body from "./components/Body";
-import Contact from "./components/Contact";
+import Contact from "./pages/Contact";
 import Error from "./components/Error";
-import RestaurantMenu from "./components/RestaurantMenu";
+import RestaurantMenu from "./components/restaurants/RestaurantMenu";
 import Cart from "./components/Cart";
 import AuthPage from "./components/AuthPage";
-import UserProfile from "./components/UserProfile";
+import UserProfile from "./components/user/UserProfile";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Login from "./components/Login";
-import Register from "./components/Register";
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
 import OTPVerify from "./components/OTPVerify";
 import ForgotPassword from "./components/ForgotPassword";
 import ResetPassword from "./components/ResetPassword";
-import AdminDashboard from "./components/AdminDashboard";
+import AdminDashboard from "./components/admin/AdminDashboard";
 import AdminRoute from "./components/AdminRoute";
 const Grocery = lazy(() => import("./components/Grocery"));
-const About = lazy(() => import("./components/About"));
+const About = lazy(() => import("./pages/About"));
 
 const AppLayout = () => {
   const [userName, setUserName] = useState(null);

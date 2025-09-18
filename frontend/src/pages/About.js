@@ -1,6 +1,6 @@
-import User from "./User";
+import User from "../components/user/User";
 import { Component } from "react";
-import UserContext from "../utils/UserContext";
+import UserContext from "../store/UserContext";
 
 class About extends Component {
   render() {

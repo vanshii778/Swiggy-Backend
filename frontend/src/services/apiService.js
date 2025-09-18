@@ -1,4 +1,4 @@
-import { AUTH_API, TOKEN_KEY, REFRESH_TOKEN_KEY, RESTAURANT_API, BASE_API_URL } from './constants';
+import { AUTH_API, TOKEN_KEY, REFRESH_TOKEN_KEY, RESTAURANT_API, BASE_API_URL } from '../utils/constants';
 
 // Utility function to handle token refresh
 const refreshAuthToken = async () => {

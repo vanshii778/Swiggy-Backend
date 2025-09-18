@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { CDN_URL } from "../utils/constants";
-import UserContext from "../utils/UserContext";
+import { CDN_URL } from "../../utils/constants";
+import UserContext from "../../store/UserContext";
 
 const RestaurantCard = ({ resData }) => {
   const { loggedInUser } = useContext(UserContext);
@@ -28,9 +28,23 @@ const RestaurantCard = ({ resData }) => {
       <h4 className="text-sm text-gray-600 truncate">{cuisines.join(", ")}</h4>
       <h4 className="text-sm text-green-600 font-medium">{avgRating} ★</h4>
       <h4 className="text-sm text-gray-700">{costForTwo}</h4>
-      <h4 className="mt-2 text-xs text-gray-500 italic">User: {loggedInUser}</h4>
+      <h4 className="text-xs text-blue-600 italic mt-1">{loggedInUser}</h4>
     </div>
   );
+};
+
+// Higher Order Component (HOC) - takes a component as input and returns a component
+export const withPromotedLabel = (RestaurantCard) => {
+  return (props) => {
+    return (
+      <div>
+        <label className="absolute bg-black text-white m-2 p-2 rounded-lg">
+          Promoted
+        </label>
+        <RestaurantCard {...props} />
+      </div>
+    );
+  };
 };
 
 export default RestaurantCard;
